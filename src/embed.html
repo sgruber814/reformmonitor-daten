@@ -1,0 +1,38 @@
+<div id="rfm-app">
+<section id="stand" class="part" aria-labelledby="h-stand">
+<div class="head"><h2 id="h-stand">Stand der Umsetzung</h2><time data-rfm-datetime="geprueft" datetime="">Geprüft am <span data-rfm="geprueft"></span></time></div>
+<dl class="figures__grid">
+<div class="fig"><dt>Maßnahmen vollständig umgesetzt</dt><dd class="fig__n" data-rfm="done"></dd><dd class="fig__src">Rechtsnorm in der Gaceta Oficial erschienen</dd></div>
+<div class="fig"><dt>Maßnahmen teilweise umgesetzt</dt><dd class="fig__n" data-rfm="partial"></dd><dd class="fig__src">beschlossen, Norm noch nicht veröffentlicht</dd></div>
+<div class="fig"><dt>Maßnahmen ausstehend</dt><dd class="fig__n" data-rfm="pending"></dd><dd class="fig__src">noch kein amtlicher Schritt</dd></div>
+<div class="fig"><dt>Maßnahmen mit Rechtsnorm</dt><dd class="fig__n" data-rfm="norm"></dd><dd class="fig__src">mit Beleg aus Gaceta oder Staatsrat</dd></div>
+</dl>
+<p class="aside-note">Von <span data-rfm="total"></span> Maßnahmen. Quellen: Gaceta Oficial, Granma, Asamblea Nacional und die Datenbank von elTOQUE. Letzte inhaltliche Änderung am <span data-rfm="stand"></span>.</p>
+</section>
+
+<section id="monitor" class="part" aria-labelledby="h-monitor">
+<div class="head"><h2 id="h-monitor">Alle Maßnahmen im Überblick</h2><time data-rfm-datetime="stand" datetime="">Stand <span data-rfm="stand"></span></time></div>
+<div id="rfm" class="rfm">
+<div class="rfm__tabs" role="tablist" aria-label="Darstellung wählen">
+<button type="button" role="tab" id="tab-achsen" aria-selected="true" aria-controls="rfm-achsen">Nach Themenachsen</button>
+<button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="rfm-register" tabindex="-1">Register</button>
+<button type="button" role="tab" id="tab-chronik" aria-selected="false" aria-controls="rfm-chronik" tabindex="-1">Chronik</button>
+</div>
+<div class="rfm__controls">
+<label class="field rfm__search"><span>Suche in Maßnahmen, Normen und Anmerkungen</span><input id="rfm-suche" type="search" autocomplete="off"></label>
+<div class="rfm__filters" role="group" aria-label="Nach Stand filtern">
+<button type="button" data-f="all" aria-pressed="true">Alle</button>
+<button type="button" data-f="done" aria-pressed="false"><span class="st st--ok">vollständig</span></button>
+<button type="button" data-f="partial" aria-pressed="false"><span class="st st--check">teilweise</span></button>
+<button type="button" data-f="pending" aria-pressed="false"><span class="st st--open">ausstehend</span></button>
+<button type="button" data-f="norm" aria-pressed="false">mit Rechtsnorm</button>
+<button type="button" data-f="chg" aria-pressed="false">geändert</button>
+</div>
+<p class="rfm__count" id="rfm-treffer" aria-live="polite"></p>
+</div>
+<div id="rfm-achsen" role="tabpanel" aria-labelledby="tab-achsen"><p class="none">Der Monitor wird geladen.</p></div>
+<div id="rfm-register" role="tabpanel" aria-labelledby="tab-register" hidden></div>
+<div id="rfm-chronik" role="tabpanel" aria-labelledby="tab-chronik" hidden></div>
+</div>
+</section>
+</div>

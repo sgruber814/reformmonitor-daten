@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reformmonitor v7 Test</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#fbf9f8;color:#222}.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,64px)}
+.theme-draft{--rfm-font-display:"Newsreader",Georgia,serif;--rfm-font-body:"Inter",system-ui,sans-serif;--rfm-display-weight:400}</style></head>
+<body>
+<p style="padding:8px" id="ph">Seitentext: <b data-rfm="done"></b> / <b data-rfm="partial"></b> / <b data-rfm="pending"></b> / <b data-rfm="norm"></b>, Achse 14: <i data-rfm-ax="14"></i></p>
+<div class="wrap" id="container"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), log = (window.__fetchLog = []);
+  if (q.get("theme") === "draft") document.body.className = "theme-draft";
+  var blk = q.get("block"), orig = window.fetch;
+  window.fetch = function (u, o) {
+    var s = String(u); log.push(s);
+    if (/reformmonitor-embed/.test(s)) return orig(u, o);
+    if (blk === "all" || (blk === "github" && /githubusercontent/.test(s))) return Promise.reject(new TypeError("blockiert"));
+    return orig(u, o);
+  };
+  var base = "reformmonitor-embed-v7.";
+  function load(n) { return orig(base + n).then(function (r) { return r.text(); }); }
+  Promise.all([load("html"), load("css"), load("js")]).then(function (a) {
+    var c = document.getElementById("container"); c.innerHTML = a[0];
+    var st = document.createElement("style"); st.textContent = a[1]; document.head.appendChild(st);
+    function run() { var s = document.createElement("script"); s.textContent = a[2]; document.body.appendChild(s); }
+    run(); if (q.get("twice")) run();
+  });
+})();
+</script></body></html>
